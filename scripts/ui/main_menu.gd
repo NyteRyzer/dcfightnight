@@ -134,7 +134,7 @@ func _draw() -> void:
 	draw_string_outline(font, Vector2(320 - w2 * 0.5, 89), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, 6, Color.BLACK)
 	draw_string(font, Vector2(320 - w2 * 0.5, 89), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 46, Color(1, 0.82, 0.2))
 	draw_rect(Rect2(320 - w2 * 0.5, 96, w2, 2), Color(1, 0.3, 0.2))
-	var foot := "Personal noncommercial fan project  -  all art & audio generated in code"
+	var foot := "Personal noncommercial fan project  -  sprite art from free asset packs (see Credits)"
 	var wf := font.get_string_size(foot, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	draw_string(font, Vector2(320 - wf * 0.5, 354), foot, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color(0.6, 0.6, 0.7))
 	var hint := "%s: select   %s: back" % [InputManager.prompt("accept"), InputManager.prompt("back")]

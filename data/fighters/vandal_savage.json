@@ -41,6 +41,10 @@
   "power": "#ff7a2a",
   "bulk": 1.25
  },
+ "sprite_look": {
+  "name": "Immortal Brawler",
+  "sprite": "renegade_sms"
+ },
  "look_name": "Legends (S1)",
  "costumes": [
   {

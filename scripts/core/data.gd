@@ -104,6 +104,17 @@ func build_fighter(src: Dictionary) -> Dictionary:
 	d["look"] = parse_look(base_look)
 	# Costumes: index 0 is the default look; others override it field by field.
 	var costumes: Array = [{"name": src.get("look_name", "Classic"), "look": d["look"]}]
+	# Heroes drawn from the sprite packs: the sprite body becomes the default
+	# suit and the hand-drawn looks stay selectable as "Classic" suits.
+	if src.has("sprite_look"):
+		var sl: Dictionary = base_look.duplicate()
+		for k in src["sprite_look"]:
+			sl[k] = src["sprite_look"][k]
+		sl["sprite_fit"] = true
+		var sprite_look := parse_look(sl)
+		costumes[0]["name"] = "Classic: " + str(costumes[0]["name"])
+		costumes.insert(0, {"name": str(src["sprite_look"].get("name", "Sprite")), "look": sprite_look})
+		d["look"] = sprite_look
 	for c in src.get("costumes", []):
 		var merged: Dictionary = base_look.duplicate()
 		for k in c.get("look", {}):

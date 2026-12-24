@@ -37,6 +37,10 @@
   "power": "#40ffb0",
   "bulk": 1.25
  },
+ "sprite_look": {
+  "name": "Halloween Special",
+  "sprite": "pumpkin"
+ },
  "moves": {
   "L": {
    "name": "Remote Bonk"

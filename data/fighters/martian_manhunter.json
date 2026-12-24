@@ -38,6 +38,10 @@
   "power": "#ff6a40",
   "bulk": 1.2
  },
+ "sprite_look": {
+  "name": "Martian Form",
+  "sprite": "hero_martian"
+ },
  "moves": {
   "L": {
    "name": "Martian Jab",

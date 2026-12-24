@@ -45,6 +45,10 @@
   "power": "#ffd23a",
   "bulk": 1.0
  },
+ "sprite_look": {
+  "name": "Speedster Suit",
+  "sprite": "hero_flash"
+ },
  "moves": {
   "L": {
    "name": "Lightning Jab",

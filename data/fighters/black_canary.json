@@ -40,6 +40,10 @@
   "power": "#a8e8ff",
   "bulk": 0.92
  },
+ "sprite_look": {
+  "name": "Street Canary",
+  "sprite": "hero_canary"
+ },
  "moves": {
   "L": {
    "name": "Quick Jab",

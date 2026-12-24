@@ -418,7 +418,7 @@ static func _boot(cx: Dictionary, ankle: Vector2, knee: Vector2, col: Color, s: 
 ## Draws a complete fighter. `origin` is the feet anchor in the canvas item's space.
 static func draw(ci: CanvasItem, origin: Vector2, facing: int, pose: Dictionary, look: Dictionary, H: float, o: Dictionary = {}) -> void:
 	if look.has("sprite"):
-		SpriteSet.draw_still(ci, origin, facing, look, o)
+		SpriteSet.draw_still(ci, origin, facing, look, o, H if look.get("sprite_fit", false) else 0.0)
 		return
 	var sway := float(o.get("sway", 0.0))
 	var j := solve(pose, H, look, sway)

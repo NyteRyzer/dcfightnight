@@ -245,7 +245,136 @@ def build(src, girl_sheet):
     fs = sorted(os.listdir(fbd), key=lambda f: int("".join(ch for ch in f if ch.isdigit())))
     frames = [Image.open(os.path.join(fbd, f)).convert("RGBA").crop((0, 0, 76, 54)) for f in fs]
     m["fireball"] = pack("fireball", {"fly": [(to_white(f), (52, 27)) for f in frames]}, 1)
+    finish(m)
     return m
+
+
+# --- Hero bodies: recoloured copies, animation maps and heights --------------------------
+
+# Animation map per body: move ids and fighter states -> animation names.
+# "cine_*" keys pick finisher poses by category (see Fighter.sprite_frame).
+MAPS = {
+    "crash_dummy": {"L": "light", "M": "medium", "H": "heavy", "cL": "crouch_punch", "cM": "crouch_kick", "cH": "crouch_kick",
+                    "jL": "jump_kick", "jM": "jump_kick", "jH": "jump_kick", "jS": "jump_kick", "throw": "heavy",
+                    "S": "fire", "fS": "dash", "bS": "roll", "dS": "fire",
+                    "hitstun": "hurt", "hit_low": "body_hit", "airhit": "knockdown", "thrown": "knockdown", "knockdown": "knockdown",
+                    "ko": "knockdown", "getup": "getup", "dizzy": "stunned", "walk_b": "walk_back", "block": "block",
+                    "block_low": "crouch_block", "blockstun": "block", "dash_f": "dash", "win": "idle",
+                    "cine_punch": "medium", "cine_kick": "kick", "cine_special": "fire", "cine_heavy": "heavy", "cine_dash": "dash",
+                    "cine_air": "jump_kick", "cine_hurt": "hurt", "cine_down": "knockdown", "cine_win": "idle"},
+    "glades_brawler": {"L": "punch", "M": "lunge", "H": "kick", "cL": "punch", "cM": "kick", "cH": "kick", "jL": "flykick", "jM": "flykick",
+                       "jH": "flykick", "jS": "flykick", "throw": "punch", "S": "lunge", "fS": "flykick", "bS": "run", "dS": "flykick",
+                       "hitstun": "hurt", "airhit": "hurt", "thrown": "hurt", "knockdown": "down", "ko": "down", "getup": "getup",
+                       "dizzy": "hurt", "dash_f": "run", "walk_b": "walk", "win": "idle",
+                       "cine_punch": "punch", "cine_kick": "kick", "cine_special": "lunge", "cine_heavy": "kick", "cine_dash": "run",
+                       "cine_air": "flykick", "cine_hurt": "hurt", "cine_down": "down", "cine_win": "idle"},
+    "scifi_soldier": {"L": "punch", "M": "punch2", "H": "kick", "cL": "punch", "cM": "kick", "cH": "kick", "jL": "kick", "jM": "kick",
+                      "jH": "kick", "jS": "shoot", "throw": "punch2", "S": "shoot", "fS": "run", "bS": "shoot", "dS": "shoot",
+                      "hitstun": "hurt", "airhit": "fall", "thrown": "fall", "knockdown": "down", "ko": "down", "getup": "getup",
+                      "dizzy": "hurt", "walk_f": "run", "walk_b": "run", "dash_f": "run", "crouch": "crouch", "win": "idle",
+                      "cine_punch": "punch", "cine_kick": "kick", "cine_special": "shoot", "cine_heavy": "punch2", "cine_dash": "run",
+                      "cine_air": "kick", "cine_hurt": "hurt", "cine_down": "down", "cine_win": "idle"},
+    "char3": {"L": "jab", "M": "punch", "H": "kick", "cL": "sweep", "cM": "sweep", "cH": "uppercut", "jL": "multikick", "jM": "multikick",
+              "jH": "multikick", "jS": "blast", "throw": "punch", "S": "blast", "fS": "dash", "bS": "blast", "dS": "power",
+              "hitstun": "hurt", "airhit": "airhit", "thrown": "airhit", "knockdown": "down", "ko": "down", "getup": "getup",
+              "dizzy": "hurt", "dash_f": "dash", "block": "block", "win": "win",
+              "cine_punch": "punch", "cine_kick": "kick", "cine_special": "blast", "cine_heavy": "uppercut", "cine_dash": "dash",
+              "cine_air": "multikick", "cine_hurt": "hurt", "cine_down": "down", "cine_win": "win"},
+    "renegade": {"L": "punch1", "M": "punch2", "H": "kick1", "cL": "punch1", "cM": "kick2", "cH": "kick2", "jL": "jumpkick", "jM": "jumpkick",
+                 "jH": "jumpkick", "jS": "jumpkick", "throw": "stab", "S": "punch2", "fS": "headbutt", "bS": "kick2", "dS": "headbutt",
+                 "hitstun": "hurt", "airhit": "ko", "thrown": "ko", "knockdown": "down", "ko": "down", "getup": "getup",
+                 "dizzy": "daze", "dash_f": "run",
+                 "cine_punch": "punch2", "cine_kick": "kick1", "cine_special": "punch1", "cine_heavy": "headbutt", "cine_dash": "walk",
+                 "cine_air": "jumpkick", "cine_hurt": "hurt", "cine_down": "down", "cine_win": "idle"},
+    "cursed_spirit": {"L": "whip", "M": "whip", "H": "whip", "cL": "whip", "cM": "whip", "cH": "whip", "jL": "whip", "jM": "whip", "jH": "whip",
+                      "jS": "pillars", "throw": "whip", "S": "pillars", "fS": "whip", "bS": "pillars", "dS": "pillars",
+                      "hitstun": "hurt", "airhit": "hurt", "thrown": "hurt", "knockdown": "hurt", "ko": "death", "getup": "idle",
+                      "dizzy": "hurt", "walk_f": "idle", "walk_b": "idle", "win": "idle",
+                      "cine_punch": "whip", "cine_kick": "whip", "cine_special": "pillars", "cine_heavy": "pillars", "cine_dash": "idle",
+                      "cine_air": "whip", "cine_hurt": "hurt", "cine_down": "death", "cine_win": "idle"},
+    "pumpkin": {"L": "whip", "M": "whip", "H": "whip", "cL": "whip", "cM": "whip", "cH": "whip", "jL": "whip", "jM": "whip", "jH": "whip",
+                "jS": "vines", "throw": "whip", "S": "whip", "fS": "vines", "bS": "vines", "dS": "vines",
+                "hitstun": "hurt", "airhit": "hurt", "thrown": "hurt", "knockdown": "hurt", "ko": "death", "getup": "idle",
+                "dizzy": "hurt", "walk_b": "walk", "win": "idle",
+                "cine_punch": "whip", "cine_kick": "whip", "cine_special": "vines", "cine_heavy": "vines", "cine_dash": "walk",
+                "cine_air": "whip", "cine_hurt": "hurt", "cine_down": "death", "cine_win": "idle"},
+}
+MAP_OF = {"crash_dummy": "crash_dummy", "glades_brawler": "glades_brawler", "scifi_soldier": "scifi_soldier", "char3": "char3",
+          "char3_plain": "char3", "renegade_nes": "renegade", "renegade_sms": "renegade", "cursed_spirit": "cursed_spirit",
+          "pumpkin": "pumpkin"}
+
+# Recolours: (base sheet, [(hue_min, hue_max, sat_min, val_max, new_hue, new_sat, val_mul[, sat_max, val_min]), ...]).
+# Hues in degrees; a rule applies to pixels inside the hue band with at least
+# sat_min saturation and at most val_max brightness. new_hue None keeps the hue.
+HEROES = {
+    "hero_flash": ("crash_dummy", [(10, 62, 0.5, 1.0, 358, 0.92, 0.82)]),
+    "hero_steel": ("crash_dummy", [(10, 62, 0.5, 1.0, 215, 0.08, 0.78)]),
+    "hero_supergirl": ("glades_brawler", [(325, 360, 0.25, 0.7, 222, 0.75, 1.9), (0, 4, 0.25, 0.7, 222, 0.75, 1.9),
+                                          (175, 200, 0.3, 1.0, 355, 0.8, 1.45)]),
+    "hero_canary": ("glades_brawler", [(325, 360, 0.25, 0.7, 230, 0.15, 0.55), (0, 4, 0.25, 0.7, 230, 0.15, 0.55),
+                                       (175, 200, 0.3, 1.0, 230, 0.18, 0.45)]),
+    "hero_arrow": ("scifi_soldier", [(340, 360, 0.5, 1.0, 118, 0.62, 0.85), (0, 12, 0.5, 1.0, 118, 0.62, 0.85)]),
+    "hero_vigilante": ("scifi_soldier", [(340, 360, 0.5, 1.0, 212, 0.35, 0.9), (0, 12, 0.5, 1.0, 212, 0.35, 0.9)]),
+    "hero_deathstroke": ("char3", [(200, 220, 0.3, 1.0, 215, 0.08, 0.55), (235, 250, 0.6, 1.0, 26, 0.95, 1.1)]),
+    "hero_reverse": ("crash_dummy", [(10, 62, 0.5, 1.0, 44, 1.0, 0.8)]),
+    # Enemy recolours, so no beat 'em up grunt shares a playable hero's colours.
+    "enemy_renegade_red": ("renegade_nes", [(0, 360, 0.0, 1.0, 0, 0.75, 0.8, 0.05, 0.9)]),
+    "enemy_renegade_green": ("renegade_sms", [(0, 360, 0.0, 0.8, 140, 0.45, 1.1, 0.05, 0.5), (205, 245, 0.8, 1.0, 30, 0.35, 0.55)]),
+    "enemy_street_purple": ("char3", [(235, 250, 0.6, 1.0, 285, 0.85, 1.0), (200, 220, 0.3, 1.0, 20, 0.5, 0.9)]),
+    "enemy_spirit_shadow": ("cursed_spirit", [(280, 360, 0.4, 1.0, 200, 0.45, 0.8), (0, 60, 0.4, 1.0, 175, 0.75, 1.0)]),
+    "enemy_pumpkin_rotten": ("pumpkin", [(0, 45, 0.5, 1.0, 275, 0.6, 0.85), (60, 180, 0.3, 1.0, 30, 0.35, 0.7)]),
+    "hero_martian": ("cursed_spirit", [(280, 360, 0.4, 1.0, 128, 0.62, 0.9), (0, 10, 0.5, 1.0, 230, 0.7, 0.85),
+                                       (10, 60, 0.4, 1.0, 222, 0.6, 1.0)]),
+}
+
+
+def hsv_rules(img, rules):
+    import colorsys
+    px = img.load()
+    for y in range(img.size[1]):
+        for x in range(img.size[0]):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            h, sat, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+            hd = h * 360.0
+            for rule in rules:
+                h0, h1, smin, vmax, nh, ns, vm = rule[:7]
+                smax = rule[7] if len(rule) > 7 else 1.0
+                vmin = rule[8] if len(rule) > 8 else 0.0
+                if h0 <= hd <= h1 and smin <= sat <= smax and vmin <= v <= vmax:
+                    rr, gg, bb = colorsys.hsv_to_rgb((nh if nh is not None else hd) / 360.0, ns, min(1.0, v * vm))
+                    px[x, y] = (int(rr * 255), int(gg * 255), int(bb * 255), a)
+                    break
+    return img
+
+
+def idle_height(name, entry):
+    im = Image.open(os.path.join(OUT_DIR, name + ".png"))
+    cw, ch = entry["cell"]
+    f = entry["anims"].get("idle", [0])[0]
+    c = entry["cols"]
+    bb = im.crop(((f % c) * cw, (f // c) * ch, (f % c) * cw + cw, (f // c) * ch + ch)).getbbox()
+    return (bb[3] - bb[1]) * entry["scale"] if bb else 0
+
+
+def finish(m):
+    """Adds hero recolours, animation maps and on-screen idle heights."""
+    for hero, (base, rules) in HEROES.items():
+        if base not in m:
+            continue
+        img = hsv_rules(Image.open(os.path.join(OUT_DIR, base + ".png")).convert("RGBA"), rules)
+        img.save(os.path.join(OUT_DIR, hero + ".png"), optimize=True)
+        entry = dict(m[base])
+        entry["texture"] = "res://assets/sprites/%s.png" % hero
+        m[hero] = entry
+        MAP_OF[hero] = MAP_OF.get(base, base)
+        print("  %-16s recolour of %s" % (hero, base))
+    for name, entry in m.items():
+        if name in MAP_OF:
+            entry["map"] = MAPS[MAP_OF[name]]
+        if "idle" in entry["anims"]:
+            entry["height"] = idle_height(name, entry)
 
 
 def trim(anims):

@@ -928,15 +928,15 @@
    "ai": "brawler",
    "score": 110,
    "look": {
-    "sprite": "renegade_nes",
+    "sprite": "enemy_renegade_red",
     "power": "#ffd080"
    },
    "variants": [
     {
-     "sprite": "renegade_nes"
+     "sprite": "enemy_renegade_red"
     },
     {
-     "sprite": "renegade_sms"
+     "sprite": "enemy_renegade_green"
     }
    ],
    "sprite_fps": 8,
@@ -1009,12 +1009,13 @@
    "ai": "agile",
    "score": 160,
    "look": {
-    "sprite": "char3",
+    "sprite": "enemy_street_purple",
     "power": "#40c8ff"
    },
    "variants": [
     {
-     "sprite": "char3"
+     "sprite": "enemy_street_purple",
+     "power": "#d080ff"
     },
     {
      "sprite": "char3_plain",
@@ -1268,7 +1269,7 @@
    "ai": "brute",
    "score": 180,
    "look": {
-    "sprite": "pumpkin",
+    "sprite": "enemy_pumpkin_rotten",
     "power": "#7cd040"
    },
    "variants": [
@@ -1436,8 +1437,8 @@
    "ai": "caster",
    "score": 260,
    "look": {
-    "sprite": "cursed_spirit",
-    "power": "#ff7040"
+    "sprite": "enemy_spirit_shadow",
+    "power": "#60f0e0"
    },
    "variants": [
     {}

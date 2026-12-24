@@ -1171,6 +1171,8 @@ func sprite_frame() -> Array:
 		key = move_id
 	elif state == "hitstun" and hit_pose == "hit_low":
 		key = "hit_low"
+	elif state == "cine":
+		key = "cine_" + _cine_category(cine_pose)
 	var anim := SpriteSet.resolve(sid, key, table, state)
 	var n := SpriteSet.frames(sid, anim).size()
 	var fps := float(def.get("sprite_fps", 10))
@@ -1194,15 +1196,39 @@ func sprite_frame() -> Array:
 	return [sid, anim, idx]
 
 
+## Finisher poses come from the rig's pose library; sprite fighters map them
+## to a category their sheet has an animation for.
+func _cine_category(p: String) -> String:
+	if p.begins_with("victory") or p == "idle":
+		return "win"
+	if p in ["airhit"]:
+		return "down"
+	if p in ["hit", "hit_low", "defeat"]:
+		return "hurt"
+	if p.contains("kick") or p == "flip_kick":
+		return "kick"
+	if p.begins_with("jump") or p.begins_with("air_") or p == "fly_s":
+		return "air"
+	if p.begins_with("dash") or p.begins_with("rush") or p == "charge_s":
+		return "dash"
+	if p.contains("slam") or p.contains("stomp") or p.contains("haymaker") or p.contains("uppercut") or p.contains("rising"):
+		return "heavy"
+	if p.contains("jab") or p.contains("cross") or p.contains("elbow") or p.contains("slash") or p.contains("stab"):
+		return "punch"
+	return "special"
+
+
 func _draw_sprite(power: Color) -> void:
 	var fr := sprite_frame()
 	for ai in afterimages:
 		var c := Color(power.r, power.g, power.b, 0.35 * float(ai["life"]))
-		SpriteSet.draw(self, fr[0], fr[1], fr[2], (ai["p"] as Vector2) - pos, ai["f"], {"modulate": Color(c.r * 2.0, c.g * 2.0, c.b * 2.0, c.a)})
+		SpriteSet.draw(self, fr[0], fr[1], fr[2], (ai["p"] as Vector2) - pos, ai["f"], {"modulate": Color(c.r * 2.0, c.g * 2.0, c.b * 2.0, c.a),
+			"scale": SpriteSet.fit_scale(fr[0], H) if look.get("sprite_fit", false) else 1.0})
 	var mod := Color.WHITE
 	if amplified and state == "attack":
 		mod = Color.WHITE.lerp(power, 0.35)
-	SpriteSet.draw(self, fr[0], fr[1], fr[2], Vector2.ZERO, facing, {"flash": flash, "alpha": alpha, "modulate": mod})
+	var sc := SpriteSet.fit_scale(fr[0], H) if look.get("sprite_fit", false) else 1.0
+	SpriteSet.draw(self, fr[0], fr[1], fr[2], Vector2.ZERO, facing, {"flash": flash, "alpha": alpha, "modulate": mod, "scale": sc})
 	if show_boxes:
 		for r in hurtboxes():
 			var rr: Rect2 = r

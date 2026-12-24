@@ -43,6 +43,10 @@
   "power": "#ff8a20",
   "bulk": 1.15
  },
+ "sprite_look": {
+  "name": "Mercenary Gear",
+  "sprite": "hero_deathstroke"
+ },
  "look_name": "Deathstroke (S2)",
  "costumes": [
   {

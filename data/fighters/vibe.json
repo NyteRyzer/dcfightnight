@@ -40,6 +40,10 @@
   "power": "#4ea8ff",
   "bulk": 0.95
  },
+ "sprite_look": {
+  "name": "Breacher Gear",
+  "sprite": "char3"
+ },
  "moves": {
   "L": {
    "name": "Vibe Jab"

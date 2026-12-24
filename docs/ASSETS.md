@@ -23,6 +23,33 @@ python3 tools/import_assets.py <packs_dir> <blonde_brawler_sheet.png>
 | `Fireballs_by_Weentermakesgames` | Weentermakesgames | no licence file included | Fireball projectiles (tinted per character) |
 | `Split_animations` | Pixel Moon Studio | free template pack, no licence terms beyond the read-me | Not used yet: its body parts are colour-coded for recolouring |
 
+## Heroes
+
+Since this update every playable character's default suit is a sprite body from
+these packs, recoloured by `tools/import_assets.py` (`HEROES` table). The
+original hand-drawn designs are still in the game as "Classic" suits: press
+the suit button on the character select screen.
+
+| Hero | Sprite body | Recolour |
+|---|---|---|
+| The Flash | crash test dummy | red |
+| Reverse-Flash | crash test dummy | dark gold |
+| Citizen Steel | crash test dummy | silver |
+| Supergirl | blonde brawler | blue top, red trousers |
+| Black Canary | blonde brawler | black leather |
+| Green Arrow | sci-fi soldier | green jacket |
+| Vigilante | sci-fi soldier | steel blue |
+| Vibe | Char 3 (armoured) | original |
+| Deathstroke | Char 3 (armoured) | orange vest, dark hair |
+| Wild Dog | NES Renegade | original |
+| Vandal Savage | SMS Renegade | original |
+| Martian Manhunter | cursed spirit | green body, blue flame |
+| Reign | cursed spirit | original |
+| Control Freak | pumpkin fiend | original ("Halloween special") |
+
+Beat 'em up enemies built from the same bodies use their own recolours
+(`enemy_*` sheets) so they never look like a playable hero.
+
 ## Things to check before sharing the game
 
 - **This repository is public.** The converted sheets are committed under
@@ -33,7 +60,8 @@ python3 tools/import_assets.py <packs_dir> <blonde_brawler_sheet.png>
 - **Yellowman's "no AI creations" clause.** This game's code is written with
   an AI coding assistant. Whether that makes it an "AI creation" is the
   author's call to interpret, not ours. If in doubt, ask the author or remove
-  the dummy: delete `assets/sprites/crash_dummy.png`, its entry in
+  it. Delete the `sprite_look` block from the Flash, Reverse-Flash and Citizen Steel
+  fighter files (they fall back to their Classic suits), then remove the dummy: delete `assets/sprites/crash_dummy.png`, its entry in
   `data/sprites.json`, and `data/fighters/crash_dummy.json`. Then change
   `crash_dummy` in `data/roster.json` ("hidden") and in `Game.start_tutorial()`
   back to a regular fighter such as `citizen_steel`.

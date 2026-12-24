@@ -46,6 +46,11 @@ static func frames(set_id: String, anim: String) -> Array:
 
 ## Picks the first animation the set actually has for a state / move key.
 static func resolve(set_id: String, key: String, table: Dictionary, fallback_state: String) -> String:
+	var body_map: Dictionary = info(set_id).get("map", {})
+	if not body_map.is_empty():
+		var merged := body_map.duplicate()
+		merged.merge(table, true)
+		table = merged
 	var cands: Array = []
 	if table.has(key):
 		cands.append(str(table[key]))
@@ -93,7 +98,7 @@ static func draw(ci: CanvasItem, set_id: String, anim: String, idx: int, at: Vec
 
 ## A still frame for menus, portraits and previews (used by Rig.draw when a
 ## look names a sprite set).
-static func draw_still(ci: CanvasItem, origin: Vector2, facing: int, look: Dictionary, o: Dictionary = {}) -> void:
+static func draw_still(ci: CanvasItem, origin: Vector2, facing: int, look: Dictionary, o: Dictionary = {}, H: float = 0.0) -> void:
 	var set_id := str(look.get("sprite", ""))
 	var anim := str(look.get("sprite_pose", "idle"))
 	if not has_anim(set_id, anim):
@@ -105,7 +110,15 @@ static func draw_still(ci: CanvasItem, origin: Vector2, facing: int, look: Dicti
 	if o.has("solid"):
 		var sc: Color = o["solid"]
 		mod = Color(sc.r * 3.0, sc.g * 3.0, sc.b * 3.0, sc.a)
-	draw(ci, set_id, anim, 0, origin, facing, {"modulate": mod, "flash": o.get("flash", 0.0), "alpha": o.get("alpha", 1.0)})
+	draw(ci, set_id, anim, 0, origin, facing, {"modulate": mod, "flash": o.get("flash", 0.0), "alpha": o.get("alpha", 1.0), "scale": fit_scale(set_id, H)})
+
+
+## Extra scale that makes a set's idle frame `H` pixels tall (1.0 if H is 0).
+static func fit_scale(set_id: String, H: float) -> float:
+	var h := float(info(set_id).get("height", 0.0))
+	if H <= 0.0 or h <= 0.0:
+		return 1.0
+	return H / h
 
 
 ## Height on screen of the set's first idle frame (for sizing fighters).

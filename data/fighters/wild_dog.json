@@ -43,6 +43,10 @@
   "power": "#ffffff",
   "bulk": 1.1
  },
+ "sprite_look": {
+  "name": "Street Brawler",
+  "sprite": "renegade_nes"
+ },
  "moves": {
   "M": {
    "name": "Combat Kick"

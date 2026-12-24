@@ -44,6 +44,10 @@
   "power": "#7cff6a",
   "bulk": 1.05
  },
+ "sprite_look": {
+  "name": "Street Archer",
+  "sprite": "hero_arrow"
+ },
  "moves": {
   "L": {
    "name": "Bow Jab"

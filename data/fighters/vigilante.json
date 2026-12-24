@@ -44,6 +44,10 @@
   "power": "#e0e8ff",
   "bulk": 1.1
  },
+ "sprite_look": {
+  "name": "Street Vigilante",
+  "sprite": "hero_vigilante"
+ },
  "look_name": "Vigilante (S5)",
  "costumes": [
   {

@@ -35,6 +35,10 @@
   "power": "#c8e0ff",
   "bulk": 1.38
  },
+ "sprite_look": {
+  "name": "Steel Form",
+  "sprite": "hero_steel"
+ },
  "moves": {
   "L": {
    "name": "Steel Jab",

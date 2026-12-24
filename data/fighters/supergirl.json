@@ -37,6 +37,10 @@
   "power": "#ff5a2a",
   "bulk": 0.95
  },
+ "sprite_look": {
+  "name": "Street Supergirl",
+  "sprite": "hero_supergirl"
+ },
  "moves": {
   "H": {
    "name": "Kryptonian Haymaker",

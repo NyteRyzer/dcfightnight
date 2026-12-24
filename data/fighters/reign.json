@@ -44,6 +44,10 @@
   "power": "#ff2a2a",
   "bulk": 1.0
  },
+ "sprite_look": {
+  "name": "Worldkiller Form",
+  "sprite": "cursed_spirit"
+ },
  "look_name": "Reign (S3)",
  "costumes": [
   {

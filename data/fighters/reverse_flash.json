@@ -48,6 +48,10 @@
   "power": "#ff2a1a",
   "bulk": 1.0
  },
+ "sprite_look": {
+  "name": "Negative Suit",
+  "sprite": "hero_reverse"
+ },
  "look_name": "Reverse-Flash (S1)",
  "costumes": [
   {
