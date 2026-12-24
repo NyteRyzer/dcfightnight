@@ -7,6 +7,7 @@ extends Node2D
 
 const Poses = preload("res://scripts/combat/poses.gd")
 const Rig = preload("res://scripts/combat/rig.gd")
+const SpriteSet = preload("res://scripts/combat/sprite_set.gd")
 
 const FLOOR_Y := 322.0
 const BUFFER_FRAMES := 8
@@ -581,6 +582,8 @@ func _neutral() -> void:
 			buf.remove_at(i)
 			set_state(e["b"])
 			Sound.play("whoosh", 1.3, -8.0)
+			if manager != null and manager.has_method("fx_dash"):
+				manager.fx_dash(self)
 			return
 	if fwd_held():
 		set_state("walk_f")
@@ -1131,6 +1134,9 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, 0.19 * H * float(look.get("bulk", 1.0)) * sh_scale, Color(0, 0, 0, 0.35))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	var power: Color = look.get("power", Color.WHITE)
+	if look.has("sprite"):
+		_draw_sprite(power)
+		return
 	for ai in afterimages:
 		var c := Color(power.r, power.g, power.b, 0.35 * float(ai["life"]))
 		Rig.draw(self, (ai["p"] as Vector2) - pos, ai["f"], ai["pose"], look, H, {"solid": c})
@@ -1153,6 +1159,57 @@ func _draw() -> void:
 			draw_rect(Rect2(hb.position - pos, hb.size), Color(1.0, 0.15, 0.15, 0.9), false, 1.0)
 		var pb := pushbox()
 		draw_rect(Rect2(pb.position - pos, pb.size), Color(1, 1, 0.2, 0.5), false, 1.0)
+
+
+## Sprite-sheet fighters (beat 'em up enemies, the training dummy): picks the
+## animation for the current state or move and the frame within it.
+func sprite_frame() -> Array:
+	var sid := str(look.get("sprite", ""))
+	var table: Dictionary = def.get("sprite_anims", {})
+	var key := state
+	if state == "attack":
+		key = move_id
+	elif state == "hitstun" and hit_pose == "hit_low":
+		key = "hit_low"
+	var anim := SpriteSet.resolve(sid, key, table, state)
+	var n := SpriteSet.frames(sid, anim).size()
+	var fps := float(def.get("sprite_fps", 10))
+	var idx := 0
+	match state:
+		"attack":
+			var dur := int(move.get("startup", 1)) + int(move.get("active", 1))
+			idx = int(clampf(float(sf) / float(maxi(1, dur)), 0.0, 0.999) * n)
+		"getup":
+			idx = int(clampf(sf / 20.0, 0.0, 0.999) * n)
+		"air":
+			idx = int(clampf((vel.y + 9.0) / 18.0, 0.0, 0.999) * n)
+		"knockdown", "ko":
+			# Already played the fall while airborne: lie on the last frame.
+			idx = n - 1 if anim == SpriteSet.resolve(sid, "airhit", table, "airhit") else mini(n - 1, int(sf * fps / 60.0))
+		_:
+			if anim in SpriteSet.ONCE:
+				idx = mini(n - 1, int(sf * fps / 60.0))
+			else:
+				idx = int(frame * fps / 60.0) % maxi(1, n)
+	return [sid, anim, idx]
+
+
+func _draw_sprite(power: Color) -> void:
+	var fr := sprite_frame()
+	for ai in afterimages:
+		var c := Color(power.r, power.g, power.b, 0.35 * float(ai["life"]))
+		SpriteSet.draw(self, fr[0], fr[1], fr[2], (ai["p"] as Vector2) - pos, ai["f"], {"modulate": Color(c.r * 2.0, c.g * 2.0, c.b * 2.0, c.a)})
+	var mod := Color.WHITE
+	if amplified and state == "attack":
+		mod = Color.WHITE.lerp(power, 0.35)
+	SpriteSet.draw(self, fr[0], fr[1], fr[2], Vector2.ZERO, facing, {"flash": flash, "alpha": alpha, "modulate": mod})
+	if show_boxes:
+		for r in hurtboxes():
+			var rr: Rect2 = r
+			draw_rect(Rect2(rr.position - pos, rr.size), Color(0.2, 0.6, 1.0, 0.8), false, 1.0)
+		var hb := active_hitbox()
+		if hb.size != Vector2.ZERO:
+			draw_rect(Rect2(hb.position - pos, hb.size), Color(1.0, 0.15, 0.15, 0.9), false, 1.0)
 
 
 ## Motion smear: a translucent arc from the wind-up to the strike position of

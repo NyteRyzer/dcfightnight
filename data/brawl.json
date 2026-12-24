@@ -18,10 +18,10 @@
       [
        [
         "thug",
-        2
+        1
        ],
        [
-        "punk",
+        "renegade",
         2
        ]
       ],
@@ -48,6 +48,16 @@
        [
         "thug",
         2
+       ]
+      ],
+      [
+       [
+        "glades_brawler",
+        2
+       ],
+       [
+        "renegade",
+        1
        ]
       ],
       [
@@ -84,7 +94,7 @@
         1
        ],
        [
-        "thug",
+        "renegade",
         2
        ]
       ],
@@ -113,6 +123,16 @@
     {
      "stage": "ccpd",
      "waves": [
+      [
+       [
+        "street_fighter",
+        2
+       ],
+       [
+        "meta",
+        1
+       ]
+      ],
       [
        [
         "meta",
@@ -163,7 +183,7 @@
         2
        ],
        [
-        "gunner",
+        "scifi_soldier",
         2
        ]
       ],
@@ -189,6 +209,16 @@
        ],
        [
         "assassin",
+        1
+       ]
+      ],
+      [
+       [
+        "scifi_soldier",
+        2
+       ],
+       [
+        "street_fighter",
         1
        ]
       ],
@@ -232,6 +262,16 @@
       ],
       [
        [
+        "cursed_spirit",
+        1
+       ],
+       [
+        "soldier",
+        2
+       ]
+      ],
+      [
+       [
         "soldier",
         2
        ],
@@ -255,6 +295,16 @@
     {
      "stage": "waverider",
      "waves": [
+      [
+       [
+        "street_fighter",
+        2
+       ],
+       [
+        "glades_brawler",
+        1
+       ]
+      ],
       [
        [
         "assassin",
@@ -347,6 +397,30 @@
      "waves": [
       [
        [
+        "pumpkin",
+        2
+       ],
+       [
+        "cloud_monster",
+        1
+       ]
+      ],
+      [
+       [
+        "cursed_spirit",
+        1
+       ],
+       [
+        "pumpkin",
+        1
+       ],
+       [
+        "cloud_monster",
+        1
+       ]
+      ],
+      [
+       [
         "tvhead",
         3
        ],
@@ -355,7 +429,8 @@
         1
        ]
       ]
-     ]
+     ],
+     "intro": "Control Freak switches the channel to his Halloween special!"
     }
    ],
    "boss": {

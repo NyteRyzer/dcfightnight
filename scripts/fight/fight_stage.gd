@@ -1123,6 +1123,12 @@ func fx_spark(at: Vector2, scale: float, col: Color) -> void:
 	fx.spark(at, scale, col)
 
 
+## Dash streak (sprite effect) behind a fighter starting a dash.
+func fx_dash(f: Node2D) -> void:
+	var dir: int = f.facing if f.state == "dash_f" else -f.facing
+	fx.thrust(f.pos + Vector2(-dir * 0.3 * f.H, -0.5 * f.H), dir, f.look.get("power", Color.WHITE))
+
+
 func fx_teleport(at: Vector2, col: Color) -> void:
 	fx.breach(at, col)
 	Sound.play("teleport", 1.1, -4.0)
@@ -1254,6 +1260,7 @@ func open_pause() -> void:
 			{"id": "meter", "label": "Super Meter", "value": str(Game.training.get("meter", "infinite")).to_upper()},
 			{"id": "boxes", "label": "Hitboxes", "value": "ON" if Game.training.get("boxes", false) else "OFF"},
 			{"id": "regen", "label": "Health Regen", "value": "ON" if Game.training.get("regen", true) else "OFF"},
+			{"id": "dummy_model", "label": "Opponent", "value": "CRASH TEST DUMMY" if Game.chars[1] == "crash_dummy" else str(fighters[1].def.get("short", "")).to_upper()},
 			{"id": "reset", "label": "Reset Position"},
 		]
 	else:
@@ -1303,6 +1310,14 @@ func _on_pause_choice(id: String) -> void:
 		"skip":
 			tutorial.skip()
 			_resume()
+		"dummy_model":
+			# Swap the training opponent for the crash test dummy and back.
+			if Game.chars[1] == "crash_dummy":
+				Game.chars[1] = str(Game.training.get("opponent", "citizen_steel"))
+			else:
+				Game.training["opponent"] = Game.chars[1]
+				Game.chars[1] = "crash_dummy"
+			Game.goto("training")
 		"restart":
 			Game.begin_fight()
 		"select":

@@ -1,0 +1,183 @@
+{
+ "id": "crash_dummy",
+ "name": "Crash Test Dummy",
+ "short": "DUMMY",
+ "real_name": "S.T.A.R. Labs Test Unit #7",
+ "team": "S.T.A.R. Labs",
+ "archetype": "Training partner",
+ "bio": "Cisco's motion-capture test dummy, upgraded to spar with the team. It never complains.",
+ "height": 160,
+ "health": 1000,
+ "walk": 3.2,
+ "back_walk": 2.8,
+ "dash": 7.5,
+ "jump": [
+  4.2,
+  -16.0
+ ],
+ "gravity": 0.8,
+ "victory_pose": "victory",
+ "look": {
+  "sprite": "crash_dummy",
+  "power": "#ffc81e",
+  "bulk": 1.0
+ },
+ "look_name": "Test Unit #7",
+ "sprite_fps": 12,
+ "sprite_anims": {
+  "L": "light",
+  "M": "medium",
+  "H": "heavy",
+  "cL": "crouch_punch",
+  "cM": "crouch_kick",
+  "cH": "crouch_kick",
+  "jL": "jump_kick",
+  "jM": "jump_kick",
+  "jH": "jump_kick",
+  "throw": "heavy",
+  "S": "fire",
+  "fS": "dash",
+  "bS": "roll",
+  "dS": "fire",
+  "hitstun": "hurt",
+  "hit_low": "body_hit",
+  "airhit": "knockdown",
+  "thrown": "knockdown",
+  "knockdown": "knockdown",
+  "ko": "knockdown",
+  "getup": "getup",
+  "dizzy": "stunned",
+  "walk_b": "walk_back",
+  "block": "block",
+  "block_low": "crouch_block",
+  "blockstun": "block",
+  "dash_f": "dash",
+  "win": "idle",
+  "cine": "hurt"
+ },
+ "moves": {
+  "S": {
+   "name": "Test Fireball",
+   "input": "SP",
+   "startup": 14,
+   "active": 2,
+   "recovery": 20,
+   "sfx": "zap",
+   "projectile": {
+    "kind": "fireball",
+    "frame": 14,
+    "offset": [
+     0.4,
+     -0.62
+    ],
+    "speed": 7,
+    "damage": 60,
+    "hitstun": 20,
+    "blockstun": 12,
+    "size": [
+     40,
+     26
+    ],
+    "level": "mid",
+    "single": true
+   }
+  },
+  "fS": {
+   "name": "Crash Dash",
+   "input": "FORWARD + SP",
+   "startup": 10,
+   "active": 10,
+   "recovery": 16,
+   "damage": 70,
+   "hitbox": [
+    0.05,
+    -0.75,
+    0.42,
+    0.4
+   ],
+   "hitstun": 18,
+   "blockstun": 12,
+   "push": 7,
+   "vel": [
+    9,
+    0
+   ],
+   "vel_frames": [
+    8,
+    20
+   ],
+   "special": true,
+   "knockdown": true,
+   "sfx": "whoosh"
+  },
+  "bS": {
+   "name": "Safety Roll",
+   "input": "BACK + SP",
+   "startup": 4,
+   "active": 20,
+   "recovery": 8,
+   "utility": true,
+   "vel": [
+    -7,
+    0
+   ],
+   "vel_frames": [
+    2,
+    22
+   ],
+   "invuln": {
+    "frames": [
+     2,
+     20
+    ],
+    "type": "all"
+   },
+   "special": true
+  },
+  "dS": {
+   "name": "Full Impact Test",
+   "input": "DOWN + SP (full meter)",
+   "super": true,
+   "startup": 16,
+   "active": 2,
+   "recovery": 30,
+   "sfx": "super",
+   "invuln": {
+    "frames": [
+     1,
+     16
+    ],
+    "type": "all"
+   },
+   "projectile": {
+    "kind": "fireball",
+    "frame": 16,
+    "offset": [
+     0.4,
+     -0.6
+    ],
+    "speed": 9,
+    "damage": 45,
+    "hits": 5,
+    "interval": 4,
+    "hitstun": 16,
+    "blockstun": 6,
+    "size": [
+     70,
+     46
+    ],
+    "level": "mid",
+    "launch_last": [
+     6,
+     -10
+    ]
+   }
+  }
+ },
+ "quotes": [
+  "Impact recorded.",
+  "Test complete. Results: you win. No, wait.",
+  "*beep* Please reset the dummy."
+ ],
+ "ending": "The dummy logs every hit it took into Cisco's training database. Team Flash's combo efficiency goes up eleven percent. The dummy asks for a vacation."
+}

@@ -21,7 +21,8 @@ A cinematic 2D one-on-one fighting game inspired by the live-action Arrowverse. 
 | **Tutorial** | 11 interactive lessons (moving, jumping, crouching, attacks, combos, blocking high and low, specials, throws, supers, Amplify). Each lesson shows your actual keys or buttons, and the practice dummy attacks during the blocking lessons. |
 | **Pre-fight banter** | Fighters trade lines before round 1. Iconic match-ups have scripted exchanges (Flash vs Reverse-Flash, Green Arrow vs Deathstroke, Supergirl vs Reign...). Press confirm to skip, or turn banter off in Options. |
 | **Beat 'em Up** | Side-scrolling brawler with depth lanes. 5 levels (Star City streets, Iron Heights breakout, D.E.O. siege, the Savage future, the Earth-X finale), 2–3 areas each with enemy waves, a Deathstroke mini-boss, and a roster boss at the end of every level (Vigilante, Reverse-Flash, Reign, Vandal Savage, Control Freak). Includes 3 lives per player, continues, pickups (Big Belly Burgers, medkits, Speed Force cells), scoring, a best-score save, and enemies that take turns attacking instead of all piling on. |
-| **Enemies** | 11 enemy types with their own AI styles, each in 2–4 variants with different skin tones, hair and outfits: street thugs, knife punks, Bratva enforcers, H.I.V.E. gunners, Iron Heights convicts, rogue metahumans, League assassins, A.R.G.U.S. troopers, Worldkiller cultists, Earth-X soldiers and Control Freak's TV-head minions. |
+| **Sprite assets** | Free asset packs converted by `tools/import_assets.py` (see [docs/ASSETS.md](docs/ASSETS.md) for sources and licences): a **crash test dummy** is the Tutorial and Training partner (Training: Pause → Opponent), 7 sprite-based enemy types join the beat 'em up (Renegade brawlers, rogue street fighters, the Glades brawler, D.E.O. riflemen, and a pumpkin fiend, storm cloud and cursed spirit in Control Freak's Halloween special), and pixel-art hit sparks, dash streaks and fireballs appear in every fight. |
+| **Enemies** | 18 enemy types: 7 from the sprite packs above, plus 11 drawn in code with their own AI styles, each in 2–4 variants with different skin tones, hair and outfits: street thugs, knife punks, Bratva enforcers, H.I.V.E. gunners, Iron Heights convicts, rogue metahumans, League assassins, A.R.G.U.S. troopers, Worldkiller cultists, Earth-X soldiers and Control Freak's TV-head minions. |
 | **Training** | Dummy modes (stand / crouch / jump / block / CPU), infinite meter, hitbox display, health regen, reset position, frame data readout, combo counter, move list. |
 | **CPU** | 5 difficulty levels (default Normal). On Easy and Normal the CPU also hits softer. Story Act I and the first two Arcade fights run one level easier, and every retry after a loss eases the CPU further. It blocks, anti-airs, zones with projectiles, confirms combos, punishes whiffs, amplifies specials, uses Breakers and supers. |
 | **Controllers** | Full gamepad support: hot-plug with on-screen notices, automatic assignment, any controller works for Player 1 in single-player modes, button remapping per player, vibration (with strength setting), stick deadzone setting, hold-to-repeat menu navigation, prompts that switch between keyboard and controller (Xbox / PlayStation names), and auto-pause if a player's controller disconnects mid-fight. |
@@ -129,12 +130,13 @@ scripts/
   audio/     sound_manager.gd (SFX synthesis + music sequencer)
 data/
   roster.json, stages.json, story.json
+  sprites.json  sprite-sheet manifest (generated)
   npcs.json   beat 'em up enemy types (stats, AI style, look and variants)
   brawl.json  beat 'em up levels (areas, waves, mini-bosses, bosses)
   fighters/*.json   one file per fighter: stats, look, alternate costumes, moves, quotes, ending
   moves/base_normals.json   shared normal moves that fighters override
 tests/       TestRunner + FlowTest (automated), RenderCheck (art validation), Screenshot (dev helper)
-tools/       gen_move_list.py
+tools/       gen_move_list.py, import_assets.py (asset packs -> assets/sprites + data/sprites.json)
 docs/        MOVES.md, TEST_CHECKLIST.md
 ```
 

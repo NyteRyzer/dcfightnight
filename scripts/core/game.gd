@@ -171,10 +171,10 @@ func random_stage(include_locked := false) -> String:
 
 # --- Mode flows ---------------------------------------------------------------
 
-## Tutorial: Flash vs a Citizen Steel practice dummy, lesson by lesson.
+## Tutorial: Flash vs the S.T.A.R. Labs crash test dummy, lesson by lesson.
 func start_tutorial() -> void:
 	mode = "tutorial"
-	chars = ["flash", "citizen_steel"]
+	chars = ["flash", "crash_dummy"]
 	cpu = [false, true]
 	costume = [0, 0]
 	stage_id = "star_labs"

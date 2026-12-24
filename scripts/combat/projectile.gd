@@ -1,4 +1,6 @@
 extends Node2D
+
+const SpriteSet = preload("res://scripts/combat/sprite_set.gd")
 ## A projectile spawned by a fighter's move. Data comes straight from the move's
 ## "projectile" block, so every field is tunable in the fighter JSON.
 
@@ -104,6 +106,12 @@ func _draw() -> void:
 	var f := facing
 	var t := float(age)
 	match kind:
+		"fireball":
+			# Sprite fireball (imported pack), tinted with the owner's power colour.
+			var n := SpriteSet.frames("fireball", "fly").size()
+			var sc := size.x / 40.0
+			var tint := color.lerp(Color.WHITE, 0.35)
+			SpriteSet.draw(self, "fireball", "fly", (age / 2) % maxi(1, mini(n, 16)), Vector2(-6.0 * f, 0), f, {"modulate": tint, "scale": sc})
 		"bolt":
 			var pts := PackedVector2Array()
 			for i in 7:

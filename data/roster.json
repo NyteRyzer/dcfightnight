@@ -1,5 +1,5 @@
 {
-  "_doc": "Select-screen order. 'locked' fighters unlock through play (see Game.unlock).",
+  "_doc": "Select-screen order. 'locked' fighters unlock through play (see Game.unlock). 'hidden' fighters load but never appear on the select screen (the training dummy).",
   "fighters": [
     "flash",
     "green_arrow",
@@ -18,5 +18,8 @@
   ],
   "locked": {
     "control_freak": "Beat Story Mode or Arcade Mode to unlock."
-  }
+  },
+  "hidden": [
+    "crash_dummy"
+  ]
 }

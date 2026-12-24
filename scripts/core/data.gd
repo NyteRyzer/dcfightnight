@@ -19,6 +19,10 @@ var npcs: Dictionary = {}
 var brawl: Dictionary = {}
 ## Stylized finishers per fighter id, and pre-fight banter.
 var finishers: Dictionary = {}
+## Sprite sheets built from third-party packs (tools/import_assets.py).
+var sprites: Dictionary = {}
+## Fighters loaded but not on the select screen (e.g. the training dummy).
+var hidden_fighters: Array = []
 var banter: Dictionary = {}
 
 
@@ -32,8 +36,10 @@ func reload() -> void:
 	var r := load_json("res://data/roster.json")
 	roster = r.get("fighters", [])
 	locked = r.get("locked", {})
+	hidden_fighters = r.get("hidden", [])
+	sprites = load_json("res://data/sprites.json").get("sets", {})
 	fighters.clear()
-	for id in roster:
+	for id in roster + hidden_fighters:
 		fighters[id] = build_fighter(load_json("res://data/fighters/%s.json" % id))
 	var s := load_json("res://data/stages.json")
 	stages = s.get("stages", [])

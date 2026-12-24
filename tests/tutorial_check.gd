@@ -30,7 +30,7 @@ var failures: Array = []
 
 func _ready() -> void:
 	Game.mode = "tutorial"
-	Game.chars = ["flash", "citizen_steel"]
+	Game.chars = ["flash", "crash_dummy"]
 	Game.cpu = [false, true]
 	Game.costume = [0, 0]
 	Game.stage_id = "star_labs"

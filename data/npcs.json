@@ -550,7 +550,7 @@
      "recovery": 26,
      "sfx": "vibe",
      "projectile": {
-      "kind": "vibe",
+      "kind": "fireball",
       "frame": 16,
       "offset": [
        0.45,
@@ -561,8 +561,8 @@
       "hitstun": 20,
       "blockstun": 12,
       "size": [
-       26,
-       26
+       34,
+       22
       ],
       "level": "mid"
      }
@@ -918,6 +918,594 @@
     }
    ],
    "stance": "street"
+  },
+  "renegade": {
+   "name": "Renegade Brawler",
+   "height": 150,
+   "health": 210,
+   "walk": 2.6,
+   "back_walk": 2.2,
+   "ai": "brawler",
+   "score": 110,
+   "look": {
+    "sprite": "renegade_nes",
+    "power": "#ffd080"
+   },
+   "variants": [
+    {
+     "sprite": "renegade_nes"
+    },
+    {
+     "sprite": "renegade_sms"
+    }
+   ],
+   "sprite_fps": 8,
+   "sprite_anims": {
+    "L": "punch1",
+    "M": "punch2",
+    "H": "kick1",
+    "cL": "punch1",
+    "cM": "kick2",
+    "cH": "kick2",
+    "jL": "jumpkick",
+    "jM": "jumpkick",
+    "jH": "jumpkick",
+    "fS": "headbutt",
+    "throw": "stab",
+    "hitstun": "hurt",
+    "airhit": "ko",
+    "thrown": "ko",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "daze",
+    "dash_f": "run"
+   },
+   "moves": {
+    "L": {
+     "damage": 30
+    },
+    "M": {
+     "damage": 42
+    },
+    "H": {
+     "damage": 66,
+     "startup": 12
+    },
+    "fS": {
+     "name": "Headbutt Rush",
+     "startup": 12,
+     "active": 8,
+     "recovery": 20,
+     "damage": 60,
+     "hitbox": [
+      0.05,
+      -0.85,
+      0.4,
+      0.3
+     ],
+     "hitstun": 18,
+     "blockstun": 10,
+     "push": 6,
+     "vel": [
+      7,
+      0
+     ],
+     "vel_frames": [
+      10,
+      18
+     ],
+     "special": true,
+     "sfx": "whoosh"
+    }
+   }
+  },
+  "street_fighter": {
+   "name": "Rogue Street Fighter",
+   "height": 138,
+   "health": 230,
+   "walk": 3.4,
+   "back_walk": 3.0,
+   "ai": "agile",
+   "score": 160,
+   "look": {
+    "sprite": "char3",
+    "power": "#40c8ff"
+   },
+   "variants": [
+    {
+     "sprite": "char3"
+    },
+    {
+     "sprite": "char3_plain",
+     "power": "#80e0ff"
+    }
+   ],
+   "sprite_fps": 10,
+   "sprite_anims": {
+    "L": "jab",
+    "M": "punch",
+    "H": "kick",
+    "cL": "sweep",
+    "cM": "sweep",
+    "cH": "uppercut",
+    "jL": "multikick",
+    "jM": "multikick",
+    "jH": "multikick",
+    "S": "blast",
+    "fS": "dash",
+    "dS": "power",
+    "throw": "punch",
+    "hitstun": "hurt",
+    "airhit": "airhit",
+    "thrown": "airhit",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "hurt",
+    "dash_f": "dash",
+    "block": "block"
+   },
+   "moves": {
+    "L": {
+     "damage": 28
+    },
+    "M": {
+     "damage": 40
+    },
+    "H": {
+     "damage": 60
+    },
+    "S": {
+     "name": "Energy Blast",
+     "startup": 14,
+     "active": 2,
+     "recovery": 24,
+     "sfx": "zap",
+     "projectile": {
+      "kind": "fireball",
+      "frame": 14,
+      "offset": [
+       0.45,
+       -0.62
+      ],
+      "speed": 7,
+      "damage": 40,
+      "hitstun": 18,
+      "blockstun": 10,
+      "size": [
+       30,
+       20
+      ],
+      "level": "mid"
+     }
+    },
+    "fS": {
+     "name": "Rush Punch",
+     "startup": 10,
+     "active": 8,
+     "recovery": 18,
+     "damage": 55,
+     "hitbox": [
+      0.05,
+      -0.75,
+      0.42,
+      0.35
+     ],
+     "hitstun": 18,
+     "blockstun": 10,
+     "push": 6,
+     "vel": [
+      8,
+      0
+     ],
+     "vel_frames": [
+      8,
+      16
+     ],
+     "special": true,
+     "sfx": "whoosh"
+    }
+   }
+  },
+  "glades_brawler": {
+   "name": "Glades Brawler",
+   "height": 171,
+   "health": 200,
+   "walk": 3.6,
+   "back_walk": 3.2,
+   "ai": "agile",
+   "score": 150,
+   "look": {
+    "sprite": "glades_brawler",
+    "power": "#ff80a0"
+   },
+   "variants": [
+    {}
+   ],
+   "sprite_fps": 10,
+   "sprite_anims": {
+    "L": "punch",
+    "M": "lunge",
+    "H": "kick",
+    "cL": "punch",
+    "cM": "kick",
+    "cH": "kick",
+    "jL": "flykick",
+    "jM": "flykick",
+    "jH": "flykick",
+    "fS": "flykick",
+    "throw": "punch",
+    "hitstun": "hurt",
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "hurt",
+    "dash_f": "run",
+    "walk_b": "walk"
+   },
+   "moves": {
+    "L": {
+     "damage": 26
+    },
+    "M": {
+     "damage": 38
+    },
+    "H": {
+     "damage": 58
+    },
+    "fS": {
+     "name": "Flying Lunge",
+     "startup": 10,
+     "active": 10,
+     "recovery": 18,
+     "damage": 58,
+     "hitbox": [
+      0.05,
+      -0.8,
+      0.45,
+      0.35
+     ],
+     "hitstun": 18,
+     "blockstun": 10,
+     "push": 6,
+     "vel": [
+      9,
+      0
+     ],
+     "vel_frames": [
+      8,
+      20
+     ],
+     "special": true,
+     "sfx": "whoosh"
+    }
+   }
+  },
+  "scifi_soldier": {
+   "name": "Rogue D.E.O. Rifleman",
+   "height": 150,
+   "health": 200,
+   "walk": 2.6,
+   "back_walk": 2.4,
+   "ai": "gunner",
+   "score": 140,
+   "look": {
+    "sprite": "scifi_soldier",
+    "power": "#ff4040"
+   },
+   "variants": [
+    {}
+   ],
+   "sprite_fps": 10,
+   "sprite_anims": {
+    "L": "punch",
+    "M": "punch2",
+    "H": "kick",
+    "cL": "punch",
+    "cM": "kick",
+    "cH": "kick",
+    "S": "shoot",
+    "throw": "punch2",
+    "hitstun": "hurt",
+    "airhit": "fall",
+    "thrown": "fall",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "hurt",
+    "walk_f": "run",
+    "walk_b": "run",
+    "dash_f": "run",
+    "crouch": "crouch"
+   },
+   "moves": {
+    "L": {
+     "damage": 24
+    },
+    "M": {
+     "damage": 36
+    },
+    "H": {
+     "damage": 54
+    },
+    "S": {
+     "name": "Rifle Burst",
+     "startup": 14,
+     "active": 2,
+     "recovery": 26,
+     "sfx": "shot",
+     "projectile": {
+      "kind": "bullet",
+      "frame": 14,
+      "count": 3,
+      "every": 5,
+      "offset": [
+       0.5,
+       -0.6
+      ],
+      "speed": 12,
+      "damage": 22,
+      "hitstun": 14,
+      "blockstun": 8,
+      "size": [
+       12,
+       4
+      ],
+      "level": "high"
+     }
+    }
+   }
+  },
+  "pumpkin": {
+   "name": "Pumpkin Fiend",
+   "height": 147,
+   "health": 240,
+   "walk": 2.2,
+   "back_walk": 2.0,
+   "ai": "brute",
+   "score": 180,
+   "look": {
+    "sprite": "pumpkin",
+    "power": "#7cd040"
+   },
+   "variants": [
+    {}
+   ],
+   "sprite_fps": 9,
+   "sprite_anims": {
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "hurt",
+    "ko": "death",
+    "getup": "idle",
+    "dizzy": "hurt",
+    "hitstun": "hurt",
+    "walk_b": "walk",
+    "win": "idle",
+    "L": "whip",
+    "M": "whip",
+    "H": "whip",
+    "cL": "whip",
+    "cM": "whip",
+    "cH": "whip",
+    "jL": "whip",
+    "jM": "whip",
+    "jH": "whip",
+    "fS": "vines",
+    "throw": "whip"
+   },
+   "moves": {
+    "L": {
+     "damage": 30
+    },
+    "M": {
+     "damage": 40
+    },
+    "H": {
+     "name": "Vine Lash",
+     "damage": 64,
+     "startup": 14,
+     "hitbox": [
+      0.05,
+      -0.55,
+      0.7,
+      0.25
+     ]
+    },
+    "fS": {
+     "name": "Thorn Eruption",
+     "startup": 22,
+     "active": 16,
+     "recovery": 24,
+     "damage": 70,
+     "hitbox": [
+      -0.3,
+      -0.6,
+      1.1,
+      0.6
+     ],
+     "hitstun": 22,
+     "blockstun": 12,
+     "push": 5,
+     "launch": [
+      4,
+      -8
+     ],
+     "special": true,
+     "sfx": "slash"
+    }
+   }
+  },
+  "cloud_monster": {
+   "name": "Storm Cloud",
+   "height": 110,
+   "health": 160,
+   "walk": 2.4,
+   "back_walk": 2.2,
+   "ai": "caster",
+   "score": 170,
+   "look": {
+    "sprite": "cloud_monster",
+    "power": "#a0ffd0"
+   },
+   "variants": [
+    {}
+   ],
+   "sprite_fps": 10,
+   "sprite_anims": {
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "hurt",
+    "ko": "death",
+    "getup": "idle",
+    "dizzy": "hurt",
+    "hitstun": "hurt",
+    "walk_b": "walk",
+    "win": "idle",
+    "L": "zap",
+    "M": "zap",
+    "H": "zap",
+    "cL": "zap",
+    "cM": "zap",
+    "cH": "zap",
+    "S": "rain",
+    "throw": "zap",
+    "walk_f": "idle"
+   },
+   "moves": {
+    "L": {
+     "damage": 24
+    },
+    "M": {
+     "damage": 30
+    },
+    "H": {
+     "name": "Static Burst",
+     "damage": 50,
+     "startup": 16,
+     "hitbox": [
+      -0.4,
+      -1.2,
+      0.9,
+      0.9
+     ]
+    },
+    "S": {
+     "name": "Acid Rain",
+     "startup": 16,
+     "active": 2,
+     "recovery": 30,
+     "sfx": "zap",
+     "projectile": {
+      "kind": "bolt",
+      "frame": 16,
+      "offset": [
+       0.0,
+       -1.0
+      ],
+      "speed": 0,
+      "vy": 9,
+      "damage": 40,
+      "hitstun": 18,
+      "blockstun": 10,
+      "size": [
+       16,
+       30
+      ],
+      "level": "overhead",
+      "rain": {
+       "height": -40,
+       "delay": 14,
+       "spread": [
+        0
+       ]
+      }
+     }
+    }
+   }
+  },
+  "cursed_spirit": {
+   "name": "Cursed Spirit",
+   "height": 176,
+   "health": 300,
+   "walk": 2.0,
+   "back_walk": 1.8,
+   "ai": "caster",
+   "score": 260,
+   "look": {
+    "sprite": "cursed_spirit",
+    "power": "#ff7040"
+   },
+   "variants": [
+    {}
+   ],
+   "sprite_fps": 12,
+   "sprite_anims": {
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "hurt",
+    "ko": "death",
+    "getup": "idle",
+    "dizzy": "hurt",
+    "hitstun": "hurt",
+    "walk_b": "walk",
+    "win": "idle",
+    "L": "whip",
+    "M": "whip",
+    "H": "whip",
+    "cL": "whip",
+    "cM": "whip",
+    "cH": "whip",
+    "S": "pillars",
+    "throw": "whip",
+    "walk_f": "idle"
+   },
+   "moves": {
+    "L": {
+     "damage": 30
+    },
+    "M": {
+     "damage": 44
+    },
+    "H": {
+     "name": "Flame Whip",
+     "damage": 70,
+     "startup": 16,
+     "hitbox": [
+      0.05,
+      -0.85,
+      0.75,
+      0.4
+     ]
+    },
+    "S": {
+     "name": "Fire Pillars",
+     "startup": 20,
+     "active": 2,
+     "recovery": 30,
+     "sfx": "explode",
+     "projectile": {
+      "kind": "fireball",
+      "frame": 20,
+      "offset": [
+       0.4,
+       -0.5
+      ],
+      "speed": 6,
+      "damage": 50,
+      "hitstun": 20,
+      "blockstun": 12,
+      "size": [
+       40,
+       26
+      ],
+      "level": "mid"
+     }
+    }
+   }
   }
  }
 }

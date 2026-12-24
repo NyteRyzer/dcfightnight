@@ -2,6 +2,8 @@ extends Node2D
 ## Lightweight pixel particle system: hit sparks, block sparks, dust, rings,
 ## explosions, teleport breaches, floating text and power effects.
 
+const SpriteSet = preload("res://scripts/combat/sprite_set.gd")
+
 var parts: Array = []
 var reduce_flash := false
 
@@ -19,6 +21,19 @@ func spark(at: Vector2, scale: float, col: Color) -> void:
 		add({"t": "line", "p": at, "v": Vector2(cos(a), sin(a)) * sp, "life": 10 + randi() % 6, "c": col, "w": 2.0})
 	add({"t": "star", "p": at, "life": 6, "c": Color(1, 1, 1), "r": 10.0 * scale})
 	add({"t": "ring", "p": at, "life": 10, "c": col, "r": 4.0, "grow": 2.5 * scale})
+	# Pixel-art impact from the effects pack: bigger hits get the burst.
+	var anim := "burst" if scale >= 1.2 else ("star" if scale >= 0.8 else "pop")
+	sprite_fx(at, anim, col.lerp(Color.WHITE, 0.3), clampf(0.7 + scale * 0.35, 0.8, 1.6))
+
+
+## One-shot animation from the "fx" sprite set (bursts, stars, cracks, thrusts).
+func sprite_fx(at: Vector2, anim: String, col: Color, scale: float = 1.0, dir: int = 1, life: int = 14) -> void:
+	add({"t": "spr", "p": at, "life": life, "c": col, "anim": anim, "s": scale, "dir": dir})
+
+
+## Dash streak behind a fighter.
+func thrust(at: Vector2, dir: int, col: Color) -> void:
+	sprite_fx(at, "thrust", col, 1.3, -dir, 16)
 
 
 func slash(at: Vector2, dir: int, scale: float, col: Color) -> void:
@@ -30,6 +45,7 @@ func block_spark(at: Vector2) -> void:
 		var a := randf() * TAU
 		add({"t": "line", "p": at, "v": Vector2(cos(a), sin(a)) * 3.0, "life": 8, "c": Color(0.5, 0.8, 1.0), "w": 1.5})
 	add({"t": "ring", "p": at, "life": 8, "c": Color(0.6, 0.85, 1.0), "r": 6.0, "grow": 1.5})
+	sprite_fx(at, "crack", Color(0.7, 0.9, 1.0), 1.0)
 
 
 func dust(at: Vector2, scale: float) -> void:
@@ -82,6 +98,11 @@ func _draw() -> void:
 		c.a *= k
 		var at: Vector2 = p["p"]
 		match p["t"]:
+			"spr":
+				var n := SpriteSet.frames("fx", p["anim"]).size()
+				var idx := int(float(p["age"]) / float(p["life"]) * n)
+				var cc: Color = p["c"]
+				SpriteSet.draw(self, "fx", p["anim"], idx, at, int(p["dir"]), {"modulate": Color(cc.r, cc.g, cc.b, minf(1.0, k * 1.6)), "scale": p["s"]})
 			"line":
 				var v: Vector2 = p["v"]
 				draw_line(at, at - v * 2.0, c, p["w"])

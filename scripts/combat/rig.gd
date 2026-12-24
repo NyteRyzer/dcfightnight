@@ -12,6 +12,7 @@ extends RefCounted
 ## nearest-neighbour upscale keeps it crisp pixel art.
 
 const Poses = preload("res://scripts/combat/poses.gd")
+const SpriteSet = preload("res://scripts/combat/sprite_set.gd")
 const OUTLINE := Color(0.05, 0.04, 0.08)
 const WHITE := Color(1, 1, 1)
 ## Direction TOWARD the light in each fighter's local space: from above and
@@ -416,6 +417,9 @@ static func _boot(cx: Dictionary, ankle: Vector2, knee: Vector2, col: Color, s: 
 
 ## Draws a complete fighter. `origin` is the feet anchor in the canvas item's space.
 static func draw(ci: CanvasItem, origin: Vector2, facing: int, pose: Dictionary, look: Dictionary, H: float, o: Dictionary = {}) -> void:
+	if look.has("sprite"):
+		SpriteSet.draw_still(ci, origin, facing, look, o)
+		return
 	var sway := float(o.get("sway", 0.0))
 	var j := solve(pose, H, look, sway)
 	var cx := {

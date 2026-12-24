@@ -3,7 +3,7 @@ extends Node
 ## xvfb-run godot --path . --rendering-driver opengl3 res://tests/Screenshot.tscn -- <out_dir> [shots...]
 ## shots: menu select stage fight:<p1>:<p2>:<stage>:<frames> story training
 ##   big:<zoom>:<id[@costume[@pose]]>...  (prefix an id with ~ for an NPC: ~thug@<variant>)
-##   brawl:<p1[,p2]>:<level>:<frames>
+##   brawl:<p1[,p2]>:<level>:<frames>[:<area>]
 
 var out_dir := "user://shots"
 var shots: Array = []
@@ -152,7 +152,7 @@ func _start(s: String) -> void:
 			wait = int(parts[4]) if parts.size() > 4 else 300
 		"tutorial":
 			Game.mode = "tutorial"
-			Game.chars = ["flash", "citizen_steel"]
+			Game.chars = ["flash", "crash_dummy"]
 			Game.cpu = [false, true]
 			Game.costume = [0, 0]
 			Game.stage_id = "star_labs"
@@ -170,7 +170,8 @@ func _start(s: String) -> void:
 			current = load("res://scenes/fight/FightStage.tscn").instantiate()
 			wait = int(parts[4]) if parts.size() > 4 else 230
 		"brawl":
-			Game.brawl = {"players": Array(parts[1].split(",")), "costumes": [0, 0], "level": int(parts[2]), "continues": 0}
+			Game.brawl = {"players": Array(parts[1].split(",")), "costumes": [0, 0], "level": int(parts[2]), "continues": 0,
+				"start_area": int(parts[4]) if parts.size() > 4 else 0}
 			current = load("res://scenes/brawl/BrawlStage.tscn").instantiate()
 			wait = int(parts[3]) if parts.size() > 3 else 600
 	add_child(current)

@@ -144,7 +144,8 @@ func _level() -> Dictionary:
 
 
 func _start_level() -> void:
-	area_i = 0
+	# "start_area" lets dev tools (screenshots) begin partway through a level.
+	area_i = clampi(int(Game.brawl.get("start_area", 0)), 0, _level()["areas"].size() - 1) if total_frames == 0 else 0
 	level_kills = 0
 	boss = null
 	for p in players:
@@ -164,6 +165,8 @@ func _area() -> Dictionary:
 func _start_area() -> void:
 	arena.stage_id = _area().get("stage", "star_city")
 	_apply_rim()
+	if _area().has("intro"):
+		_say(str(_area()["intro"]).to_upper(), "", 150)
 	wave_i = 0
 	miniboss_done = not _area().has("miniboss")
 	cam_x = HALF_VIEW
@@ -996,6 +999,12 @@ func fx_text(at: Vector2, s: String, col: Color) -> void:
 
 func fx_spark(at: Vector2, scale: float, col: Color) -> void:
 	fx.spark(at, scale, col)
+
+
+## Dash streak (sprite effect) behind a fighter starting a dash.
+func fx_dash(f: Node2D) -> void:
+	var dir: int = f.facing if f.state == "dash_f" else -f.facing
+	fx.thrust(f.pos + Vector2(-dir * 0.3 * f.H, -0.5 * f.H), dir, f.look.get("power", Color.WHITE))
 
 
 func fx_teleport(at: Vector2, col: Color) -> void:

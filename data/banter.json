@@ -70,6 +70,11 @@
    "Places, everyone! This is the season finale!",
    "You're about to get CANCELLED!",
    "Ratings are about to go through the roof!"
+  ],
+  "crash_dummy": [
+   "*beep* Training mode engaged.",
+   "Please do not aim for the sensors.",
+   "Ready when you are. I have no choice."
   ]
  },
  "pairs": {

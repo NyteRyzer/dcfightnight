@@ -1830,6 +1830,58 @@
      "pose": "victory_arms"
     }
    ]
+  },
+  "crash_dummy": {
+   "name": "Impact Report",
+   "len": 160,
+   "steps": [
+    {
+     "at": 0,
+     "do": "dash",
+     "offset": 0.3,
+     "frames": 8
+    },
+    {
+     "at": 10,
+     "do": "hit",
+     "scale": 1.0
+    },
+    {
+     "at": 18,
+     "do": "hit",
+     "scale": 1.2
+    },
+    {
+     "at": 30,
+     "do": "hop",
+     "vx": -3,
+     "vy": -6
+    },
+    {
+     "at": 50,
+     "do": "beam",
+     "from": "hand",
+     "to": "target",
+     "width": 6,
+     "frames": 20
+    },
+    {
+     "at": 52,
+     "do": "explode",
+     "radius": 60
+    },
+    {
+     "at": 52,
+     "do": "launch",
+     "vx": 6,
+     "vy": -9
+    },
+    {
+     "at": 56,
+     "do": "text",
+     "text": "IMPACT LOGGED"
+    }
+   ]
   }
  }
 }
