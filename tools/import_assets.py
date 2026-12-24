@@ -303,28 +303,16 @@ MAP_OF = {"crash_dummy": "crash_dummy", "glades_brawler": "glades_brawler", "sci
           "char3_plain": "char3", "renegade_nes": "renegade", "renegade_sms": "renegade", "cursed_spirit": "cursed_spirit",
           "pumpkin": "pumpkin"}
 
-# Recolours: (base sheet, [(hue_min, hue_max, sat_min, val_max, new_hue, new_sat, val_mul[, sat_max, val_min]), ...]).
+# Enemy recolours: (base sheet, [(hue_min, hue_max, sat_min, val_max, new_hue, new_sat, val_mul[, sat_max, val_min]), ...]).
 # Hues in degrees; a rule applies to pixels inside the hue band with at least
 # sat_min saturation and at most val_max brightness. new_hue None keeps the hue.
 HEROES = {
-    "hero_flash": ("crash_dummy", [(10, 62, 0.5, 1.0, 358, 0.92, 0.82)]),
-    "hero_steel": ("crash_dummy", [(10, 62, 0.5, 1.0, 215, 0.08, 0.78)]),
-    "hero_supergirl": ("glades_brawler", [(325, 360, 0.25, 0.7, 222, 0.75, 1.9), (0, 4, 0.25, 0.7, 222, 0.75, 1.9),
-                                          (175, 200, 0.3, 1.0, 355, 0.8, 1.45)]),
-    "hero_canary": ("glades_brawler", [(325, 360, 0.25, 0.7, 230, 0.15, 0.55), (0, 4, 0.25, 0.7, 230, 0.15, 0.55),
-                                       (175, 200, 0.3, 1.0, 230, 0.18, 0.45)]),
-    "hero_arrow": ("scifi_soldier", [(340, 360, 0.5, 1.0, 118, 0.62, 0.85), (0, 12, 0.5, 1.0, 118, 0.62, 0.85)]),
-    "hero_vigilante": ("scifi_soldier", [(340, 360, 0.5, 1.0, 212, 0.35, 0.9), (0, 12, 0.5, 1.0, 212, 0.35, 0.9)]),
-    "hero_deathstroke": ("char3", [(200, 220, 0.3, 1.0, 215, 0.08, 0.55), (235, 250, 0.6, 1.0, 26, 0.95, 1.1)]),
-    "hero_reverse": ("crash_dummy", [(10, 62, 0.5, 1.0, 44, 1.0, 0.8)]),
     # Enemy recolours, so no beat 'em up grunt shares a playable hero's colours.
     "enemy_renegade_red": ("renegade_nes", [(0, 360, 0.0, 1.0, 0, 0.75, 0.8, 0.05, 0.9)]),
     "enemy_renegade_green": ("renegade_sms", [(0, 360, 0.0, 0.8, 140, 0.45, 1.1, 0.05, 0.5), (205, 245, 0.8, 1.0, 30, 0.35, 0.55)]),
     "enemy_street_purple": ("char3", [(235, 250, 0.6, 1.0, 285, 0.85, 1.0), (200, 220, 0.3, 1.0, 20, 0.5, 0.9)]),
     "enemy_spirit_shadow": ("cursed_spirit", [(280, 360, 0.4, 1.0, 200, 0.45, 0.8), (0, 60, 0.4, 1.0, 175, 0.75, 1.0)]),
     "enemy_pumpkin_rotten": ("pumpkin", [(0, 45, 0.5, 1.0, 275, 0.6, 0.85), (60, 180, 0.3, 1.0, 30, 0.35, 0.7)]),
-    "hero_martian": ("cursed_spirit", [(280, 360, 0.4, 1.0, 128, 0.62, 0.9), (0, 10, 0.5, 1.0, 230, 0.7, 0.85),
-                                       (10, 60, 0.4, 1.0, 222, 0.6, 1.0)]),
 }
 
 
@@ -359,7 +347,12 @@ def idle_height(name, entry):
 
 
 def finish(m):
-    """Adds hero recolours, animation maps and on-screen idle heights."""
+    """Adds hero costumes, enemy recolours, animation maps and idle heights."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import hero_costumes
+    for hero, (entry, base) in hero_costumes.build(OUT_DIR, m).items():
+        m[hero] = entry
+        MAP_OF[hero] = MAP_OF.get(base, base)
     for hero, (base, rules) in HEROES.items():
         if base not in m:
             continue

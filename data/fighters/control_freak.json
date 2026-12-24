@@ -38,8 +38,8 @@
   "bulk": 1.25
  },
  "sprite_look": {
-  "name": "Halloween Special",
-  "sprite": "pumpkin"
+  "name": "Fan-Boy Tee",
+  "sprite": "hero_freak"
  },
  "moves": {
   "L": {

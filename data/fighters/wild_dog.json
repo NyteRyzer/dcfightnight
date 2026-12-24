@@ -44,8 +44,8 @@
   "bulk": 1.1
  },
  "sprite_look": {
-  "name": "Street Brawler",
-  "sprite": "renegade_nes"
+  "name": "Hockey Mask",
+  "sprite": "hero_wilddog"
  },
  "moves": {
   "M": {

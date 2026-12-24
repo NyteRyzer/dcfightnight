@@ -45,8 +45,8 @@
   "bulk": 1.0
  },
  "sprite_look": {
-  "name": "Worldkiller Form",
-  "sprite": "cursed_spirit"
+  "name": "Worldkiller Armour",
+  "sprite": "hero_reign"
  },
  "look_name": "Reign (S3)",
  "costumes": [

@@ -1566,6 +1566,251 @@
    },
    "height": 170
   },
+  "hero_reverse": {
+   "texture": "res://assets/sprites/hero_reverse.png",
+   "cell": [
+    269,
+    213
+   ],
+   "anchor": [
+    135,
+    196
+   ],
+   "cols": 15,
+   "scale": 1,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "walk": [
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "walk_back": [
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23
+    ],
+    "light": [
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "medium": [
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "heavy": [
+     36,
+     37,
+     38,
+     39,
+     40,
+     41,
+     42
+    ],
+    "kick": [
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ],
+    "crouch": [
+     50,
+     51,
+     52
+    ],
+    "crouch_punch": [
+     53,
+     54,
+     55,
+     56,
+     57,
+     58
+    ],
+    "crouch_kick": [
+     59,
+     60,
+     61,
+     62,
+     63,
+     64
+    ],
+    "crouch_block": [
+     65,
+     66,
+     67
+    ],
+    "block": [
+     68,
+     69,
+     70
+    ],
+    "jump": [
+     71,
+     72,
+     73,
+     74,
+     75,
+     76,
+     77,
+     78
+    ],
+    "jump_kick": [
+     79,
+     80,
+     81,
+     82,
+     83,
+     84,
+     85,
+     86
+    ],
+    "dash": [
+     87,
+     88,
+     89,
+     90,
+     91,
+     92
+    ],
+    "fire": [
+     93,
+     94,
+     95,
+     96,
+     97,
+     98,
+     99,
+     100
+    ],
+    "hurt": [
+     101,
+     102,
+     103,
+     104,
+     105
+    ],
+    "body_hit": [
+     106,
+     107,
+     108,
+     109,
+     110
+    ],
+    "knockdown": [
+     111,
+     112,
+     113,
+     114,
+     115,
+     116,
+     117,
+     118,
+     119
+    ],
+    "getup": [
+     120,
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ],
+    "stunned": [
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136
+    ],
+    "roll": [
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144
+    ]
+   },
+   "map": {
+    "L": "light",
+    "M": "medium",
+    "H": "heavy",
+    "cL": "crouch_punch",
+    "cM": "crouch_kick",
+    "cH": "crouch_kick",
+    "jL": "jump_kick",
+    "jM": "jump_kick",
+    "jH": "jump_kick",
+    "jS": "jump_kick",
+    "throw": "heavy",
+    "S": "fire",
+    "fS": "dash",
+    "bS": "roll",
+    "dS": "fire",
+    "hitstun": "hurt",
+    "hit_low": "body_hit",
+    "airhit": "knockdown",
+    "thrown": "knockdown",
+    "knockdown": "knockdown",
+    "ko": "knockdown",
+    "getup": "getup",
+    "dizzy": "stunned",
+    "walk_b": "walk_back",
+    "block": "block",
+    "block_low": "crouch_block",
+    "blockstun": "block",
+    "dash_f": "dash",
+    "win": "idle",
+    "cine_punch": "medium",
+    "cine_kick": "kick",
+    "cine_special": "fire",
+    "cine_heavy": "heavy",
+    "cine_dash": "dash",
+    "cine_air": "jump_kick",
+    "cine_hurt": "hurt",
+    "cine_down": "knockdown",
+    "cine_win": "idle"
+   },
+   "height": 170
+  },
   "hero_steel": {
    "texture": "res://assets/sprites/hero_steel.png",
    "cell": [
@@ -2157,7 +2402,7 @@
     "cine_down": "down",
     "cine_win": "idle"
    },
-   "height": 150
+   "height": 162
   },
   "hero_vigilante": {
    "texture": "res://assets/sprites/hero_vigilante.png",
@@ -2284,6 +2529,143 @@
     "cine_win": "idle"
    },
    "height": 150
+  },
+  "hero_vibe": {
+   "texture": "res://assets/sprites/hero_vibe.png",
+   "cell": [
+    66,
+    66
+   ],
+   "anchor": [
+    32,
+    55
+   ],
+   "cols": 47,
+   "scale": 3,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "walk": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "crouch": [
+     8,
+     9
+    ],
+    "sweep": [
+     10,
+     11
+    ],
+    "jab": [
+     12,
+     13,
+     14
+    ],
+    "punch": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "uppercut": [
+     19,
+     20
+    ],
+    "kick": [
+     21,
+     22
+    ],
+    "multikick": [
+     23,
+     24
+    ],
+    "jump": [
+     25,
+     26,
+     27
+    ],
+    "hurt": [
+     28,
+     29
+    ],
+    "airhit": [
+     30
+    ],
+    "down": [
+     31
+    ],
+    "getup": [
+     32
+    ],
+    "blast": [
+     33,
+     34,
+     35,
+     36
+    ],
+    "dash": [
+     37,
+     38,
+     39
+    ],
+    "win": [
+     40
+    ],
+    "block": [
+     41,
+     42
+    ],
+    "power": [
+     43,
+     44,
+     45,
+     46
+    ]
+   },
+   "map": {
+    "L": "jab",
+    "M": "punch",
+    "H": "kick",
+    "cL": "sweep",
+    "cM": "sweep",
+    "cH": "uppercut",
+    "jL": "multikick",
+    "jM": "multikick",
+    "jH": "multikick",
+    "jS": "blast",
+    "throw": "punch",
+    "S": "blast",
+    "fS": "dash",
+    "bS": "blast",
+    "dS": "power",
+    "hitstun": "hurt",
+    "airhit": "airhit",
+    "thrown": "airhit",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "hurt",
+    "dash_f": "dash",
+    "block": "block",
+    "win": "win",
+    "cine_punch": "punch",
+    "cine_kick": "kick",
+    "cine_special": "blast",
+    "cine_heavy": "uppercut",
+    "cine_dash": "dash",
+    "cine_air": "multikick",
+    "cine_hurt": "hurt",
+    "cine_down": "down",
+    "cine_win": "win"
+   },
+   "height": 138
   },
   "hero_deathstroke": {
    "texture": "res://assets/sprites/hero_deathstroke.png",
@@ -2422,18 +2804,362 @@
    },
    "height": 138
   },
-  "hero_reverse": {
-   "texture": "res://assets/sprites/hero_reverse.png",
+  "hero_savage": {
+   "texture": "res://assets/sprites/hero_savage.png",
    "cell": [
-    269,
-    213
+    66,
+    66
    ],
    "anchor": [
-    135,
-    196
+    32,
+    55
    ],
-   "cols": 15,
-   "scale": 1,
+   "cols": 47,
+   "scale": 3,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "walk": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "crouch": [
+     8,
+     9
+    ],
+    "sweep": [
+     10,
+     11
+    ],
+    "jab": [
+     12,
+     13,
+     14
+    ],
+    "punch": [
+     15,
+     16,
+     17,
+     18
+    ],
+    "uppercut": [
+     19,
+     20
+    ],
+    "kick": [
+     21,
+     22
+    ],
+    "multikick": [
+     23,
+     24
+    ],
+    "jump": [
+     25,
+     26,
+     27
+    ],
+    "hurt": [
+     28,
+     29
+    ],
+    "airhit": [
+     30
+    ],
+    "down": [
+     31
+    ],
+    "getup": [
+     32
+    ],
+    "blast": [
+     33,
+     34,
+     35,
+     36
+    ],
+    "dash": [
+     37,
+     38,
+     39
+    ],
+    "win": [
+     40
+    ],
+    "block": [
+     41,
+     42
+    ],
+    "power": [
+     43,
+     44,
+     45,
+     46
+    ]
+   },
+   "map": {
+    "L": "jab",
+    "M": "punch",
+    "H": "kick",
+    "cL": "sweep",
+    "cM": "sweep",
+    "cH": "uppercut",
+    "jL": "multikick",
+    "jM": "multikick",
+    "jH": "multikick",
+    "jS": "blast",
+    "throw": "punch",
+    "S": "blast",
+    "fS": "dash",
+    "bS": "blast",
+    "dS": "power",
+    "hitstun": "hurt",
+    "airhit": "airhit",
+    "thrown": "airhit",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "hurt",
+    "dash_f": "dash",
+    "block": "block",
+    "win": "win",
+    "cine_punch": "punch",
+    "cine_kick": "kick",
+    "cine_special": "blast",
+    "cine_heavy": "uppercut",
+    "cine_dash": "dash",
+    "cine_air": "multikick",
+    "cine_hurt": "hurt",
+    "cine_down": "down",
+    "cine_win": "win"
+   },
+   "height": 138
+  },
+  "hero_wilddog": {
+   "texture": "res://assets/sprites/hero_wilddog.png",
+   "cell": [
+    35,
+    34
+   ],
+   "anchor": [
+    17,
+    32
+   ],
+   "cols": 27,
+   "scale": 5,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "walk": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "punch1": [
+     8
+    ],
+    "punch2": [
+     9
+    ],
+    "kick1": [
+     10
+    ],
+    "kick2": [
+     11
+    ],
+    "headbutt": [
+     12,
+     13
+    ],
+    "stab": [
+     14
+    ],
+    "hurt": [
+     15
+    ],
+    "daze": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "ko": [
+     20
+    ],
+    "down": [
+     21
+    ],
+    "getup": [
+     22
+    ],
+    "jumpkick": [
+     23,
+     24,
+     25,
+     26
+    ]
+   },
+   "map": {
+    "L": "punch1",
+    "M": "punch2",
+    "H": "kick1",
+    "cL": "punch1",
+    "cM": "kick2",
+    "cH": "kick2",
+    "jL": "jumpkick",
+    "jM": "jumpkick",
+    "jH": "jumpkick",
+    "jS": "jumpkick",
+    "throw": "stab",
+    "S": "punch2",
+    "fS": "headbutt",
+    "bS": "kick2",
+    "dS": "headbutt",
+    "hitstun": "hurt",
+    "airhit": "ko",
+    "thrown": "ko",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "daze",
+    "dash_f": "run",
+    "cine_punch": "punch2",
+    "cine_kick": "kick1",
+    "cine_special": "punch1",
+    "cine_heavy": "headbutt",
+    "cine_dash": "walk",
+    "cine_air": "jumpkick",
+    "cine_hurt": "hurt",
+    "cine_down": "down",
+    "cine_win": "idle"
+   },
+   "height": 150
+  },
+  "hero_freak": {
+   "texture": "res://assets/sprites/hero_freak.png",
+   "cell": [
+    31,
+    34
+   ],
+   "anchor": [
+    13,
+    32
+   ],
+   "cols": 26,
+   "scale": 5,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "walk": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "punch1": [
+     8
+    ],
+    "punch2": [
+     9
+    ],
+    "kick1": [
+     10
+    ],
+    "kick2": [
+     11
+    ],
+    "headbutt": [
+     12,
+     13
+    ],
+    "stab": [
+     14
+    ],
+    "hurt": [
+     15
+    ],
+    "daze": [
+     16,
+     17,
+     18,
+     19
+    ],
+    "ko": [
+     20
+    ],
+    "getup": [
+     21
+    ],
+    "run": [
+     22,
+     23,
+     24,
+     25
+    ]
+   },
+   "map": {
+    "L": "punch1",
+    "M": "punch2",
+    "H": "kick1",
+    "cL": "punch1",
+    "cM": "kick2",
+    "cH": "kick2",
+    "jL": "jumpkick",
+    "jM": "jumpkick",
+    "jH": "jumpkick",
+    "jS": "jumpkick",
+    "throw": "stab",
+    "S": "punch2",
+    "fS": "headbutt",
+    "bS": "kick2",
+    "dS": "headbutt",
+    "hitstun": "hurt",
+    "airhit": "ko",
+    "thrown": "ko",
+    "knockdown": "down",
+    "ko": "down",
+    "getup": "getup",
+    "dizzy": "daze",
+    "dash_f": "run",
+    "cine_punch": "punch2",
+    "cine_kick": "kick1",
+    "cine_special": "punch1",
+    "cine_heavy": "headbutt",
+    "cine_dash": "walk",
+    "cine_air": "jumpkick",
+    "cine_hurt": "hurt",
+    "cine_down": "down",
+    "cine_win": "idle"
+   },
+   "height": 150
+  },
+  "hero_martian": {
+   "texture": "res://assets/sprites/hero_martian.png",
+   "cell": [
+    114,
+    114
+   ],
+   "anchor": [
+    57,
+    102
+   ],
+   "cols": 35,
+   "scale": 2,
    "anims": {
     "idle": [
      0,
@@ -2442,10 +3168,10 @@
      3,
      4,
      5,
-     6,
-     7
+     6
     ],
-    "walk": [
+    "pillars": [
+     7,
      8,
      9,
      10,
@@ -2453,44 +3179,40 @@
      12,
      13,
      14,
-     15
-    ],
-    "walk_back": [
+     15,
      16,
      17,
      18,
      19,
-     20,
+     20
+    ],
+    "whip": [
      21,
      22,
-     23
-    ],
-    "light": [
+     23,
      24,
      25,
      26,
      27,
      28,
-     29
-    ],
-    "medium": [
+     29,
      30,
      31,
      32,
      33,
-     34,
-     35
+     34
     ],
-    "heavy": [
+    "hurt": [
+     35,
      36,
      37,
      38,
      39,
-     40,
-     41,
-     42
+     40
     ],
-    "kick": [
+    "death": [
+     41,
+     42,
      43,
      44,
      45,
@@ -2498,174 +3220,157 @@
      47,
      48,
      49
-    ],
-    "crouch": [
-     50,
-     51,
-     52
-    ],
-    "crouch_punch": [
-     53,
-     54,
-     55,
-     56,
-     57,
-     58
-    ],
-    "crouch_kick": [
-     59,
-     60,
-     61,
-     62,
-     63,
-     64
-    ],
-    "crouch_block": [
-     65,
-     66,
-     67
-    ],
-    "block": [
-     68,
-     69,
-     70
-    ],
-    "jump": [
-     71,
-     72,
-     73,
-     74,
-     75,
-     76,
-     77,
-     78
-    ],
-    "jump_kick": [
-     79,
-     80,
-     81,
-     82,
-     83,
-     84,
-     85,
-     86
-    ],
-    "dash": [
-     87,
-     88,
-     89,
-     90,
-     91,
-     92
-    ],
-    "fire": [
-     93,
-     94,
-     95,
-     96,
-     97,
-     98,
-     99,
-     100
-    ],
-    "hurt": [
-     101,
-     102,
-     103,
-     104,
-     105
-    ],
-    "body_hit": [
-     106,
-     107,
-     108,
-     109,
-     110
-    ],
-    "knockdown": [
-     111,
-     112,
-     113,
-     114,
-     115,
-     116,
-     117,
-     118,
-     119
-    ],
-    "getup": [
-     120,
-     121,
-     122,
-     123,
-     124,
-     125,
-     126,
-     127,
-     128
-    ],
-    "stunned": [
-     129,
-     130,
-     131,
-     132,
-     133,
-     134,
-     135,
-     136
-    ],
-    "roll": [
-     137,
-     138,
-     139,
-     140,
-     141,
-     142,
-     143,
-     144
     ]
    },
    "map": {
-    "L": "light",
-    "M": "medium",
-    "H": "heavy",
-    "cL": "crouch_punch",
-    "cM": "crouch_kick",
-    "cH": "crouch_kick",
-    "jL": "jump_kick",
-    "jM": "jump_kick",
-    "jH": "jump_kick",
-    "jS": "jump_kick",
-    "throw": "heavy",
-    "S": "fire",
-    "fS": "dash",
-    "bS": "roll",
-    "dS": "fire",
+    "L": "whip",
+    "M": "whip",
+    "H": "whip",
+    "cL": "whip",
+    "cM": "whip",
+    "cH": "whip",
+    "jL": "whip",
+    "jM": "whip",
+    "jH": "whip",
+    "jS": "pillars",
+    "throw": "whip",
+    "S": "pillars",
+    "fS": "whip",
+    "bS": "pillars",
+    "dS": "pillars",
     "hitstun": "hurt",
-    "hit_low": "body_hit",
-    "airhit": "knockdown",
-    "thrown": "knockdown",
-    "knockdown": "knockdown",
-    "ko": "knockdown",
-    "getup": "getup",
-    "dizzy": "stunned",
-    "walk_b": "walk_back",
-    "block": "block",
-    "block_low": "crouch_block",
-    "blockstun": "block",
-    "dash_f": "dash",
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "hurt",
+    "ko": "death",
+    "getup": "idle",
+    "dizzy": "hurt",
+    "walk_f": "idle",
+    "walk_b": "idle",
     "win": "idle",
-    "cine_punch": "medium",
-    "cine_kick": "kick",
-    "cine_special": "fire",
-    "cine_heavy": "heavy",
-    "cine_dash": "dash",
-    "cine_air": "jump_kick",
+    "cine_punch": "whip",
+    "cine_kick": "whip",
+    "cine_special": "pillars",
+    "cine_heavy": "pillars",
+    "cine_dash": "idle",
+    "cine_air": "whip",
     "cine_hurt": "hurt",
-    "cine_down": "knockdown",
+    "cine_down": "death",
     "cine_win": "idle"
    },
-   "height": 170
+   "height": 176
+  },
+  "hero_reign": {
+   "texture": "res://assets/sprites/hero_reign.png",
+   "cell": [
+    114,
+    114
+   ],
+   "anchor": [
+    57,
+    102
+   ],
+   "cols": 35,
+   "scale": 2,
+   "anims": {
+    "idle": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "pillars": [
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "whip": [
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34
+    ],
+    "hurt": [
+     35,
+     36,
+     37,
+     38,
+     39,
+     40
+    ],
+    "death": [
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ]
+   },
+   "map": {
+    "L": "whip",
+    "M": "whip",
+    "H": "whip",
+    "cL": "whip",
+    "cM": "whip",
+    "cH": "whip",
+    "jL": "whip",
+    "jM": "whip",
+    "jH": "whip",
+    "jS": "pillars",
+    "throw": "whip",
+    "S": "pillars",
+    "fS": "whip",
+    "bS": "pillars",
+    "dS": "pillars",
+    "hitstun": "hurt",
+    "airhit": "hurt",
+    "thrown": "hurt",
+    "knockdown": "hurt",
+    "ko": "death",
+    "getup": "idle",
+    "dizzy": "hurt",
+    "walk_f": "idle",
+    "walk_b": "idle",
+    "win": "idle",
+    "cine_punch": "whip",
+    "cine_kick": "whip",
+    "cine_special": "pillars",
+    "cine_heavy": "pillars",
+    "cine_dash": "idle",
+    "cine_air": "whip",
+    "cine_hurt": "hurt",
+    "cine_down": "death",
+    "cine_win": "idle"
+   },
+   "height": 176
   },
   "enemy_renegade_red": {
    "texture": "res://assets/sprites/enemy_renegade_red.png",
@@ -3224,118 +3929,6 @@
     "cine_win": "idle"
    },
    "height": 147
-  },
-  "hero_martian": {
-   "texture": "res://assets/sprites/hero_martian.png",
-   "cell": [
-    114,
-    114
-   ],
-   "anchor": [
-    57,
-    102
-   ],
-   "cols": 35,
-   "scale": 2,
-   "anims": {
-    "idle": [
-     0,
-     1,
-     2,
-     3,
-     4,
-     5,
-     6
-    ],
-    "pillars": [
-     7,
-     8,
-     9,
-     10,
-     11,
-     12,
-     13,
-     14,
-     15,
-     16,
-     17,
-     18,
-     19,
-     20
-    ],
-    "whip": [
-     21,
-     22,
-     23,
-     24,
-     25,
-     26,
-     27,
-     28,
-     29,
-     30,
-     31,
-     32,
-     33,
-     34
-    ],
-    "hurt": [
-     35,
-     36,
-     37,
-     38,
-     39,
-     40
-    ],
-    "death": [
-     41,
-     42,
-     43,
-     44,
-     45,
-     46,
-     47,
-     48,
-     49
-    ]
-   },
-   "map": {
-    "L": "whip",
-    "M": "whip",
-    "H": "whip",
-    "cL": "whip",
-    "cM": "whip",
-    "cH": "whip",
-    "jL": "whip",
-    "jM": "whip",
-    "jH": "whip",
-    "jS": "pillars",
-    "throw": "whip",
-    "S": "pillars",
-    "fS": "whip",
-    "bS": "pillars",
-    "dS": "pillars",
-    "hitstun": "hurt",
-    "airhit": "hurt",
-    "thrown": "hurt",
-    "knockdown": "hurt",
-    "ko": "death",
-    "getup": "idle",
-    "dizzy": "hurt",
-    "walk_f": "idle",
-    "walk_b": "idle",
-    "win": "idle",
-    "cine_punch": "whip",
-    "cine_kick": "whip",
-    "cine_special": "pillars",
-    "cine_heavy": "pillars",
-    "cine_dash": "idle",
-    "cine_air": "whip",
-    "cine_hurt": "hurt",
-    "cine_down": "death",
-    "cine_win": "idle"
-   },
-   "height": 176
   }
  }
 }

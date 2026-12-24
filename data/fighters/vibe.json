@@ -41,8 +41,8 @@
   "bulk": 0.95
  },
  "sprite_look": {
-  "name": "Breacher Gear",
-  "sprite": "char3"
+  "name": "Breacher Goggles",
+  "sprite": "hero_vibe"
  },
  "moves": {
   "L": {

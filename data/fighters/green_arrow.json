@@ -45,7 +45,7 @@
   "bulk": 1.05
  },
  "sprite_look": {
-  "name": "Street Archer",
+  "name": "Emerald Archer",
   "sprite": "hero_arrow"
  },
  "moves": {

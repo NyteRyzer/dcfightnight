@@ -42,8 +42,8 @@
   "bulk": 1.25
  },
  "sprite_look": {
-  "name": "Immortal Brawler",
-  "sprite": "renegade_sms"
+  "name": "Immortal Warrior",
+  "sprite": "hero_savage"
  },
  "look_name": "Legends (S1)",
  "costumes": [
